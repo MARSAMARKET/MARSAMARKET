@@ -1,1 +1,159 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142d35">
+<title>MARSA MARKET | مرسى ماركت</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f7;color:#18343a}
+header{background:#142d35;color:white;padding:22px 16px}
+.container{max-width:1000px;margin:auto;padding:16px}
+.logo{font-size:27px;font-weight:bold}
+.logo span{color:#46d3ae}
+header p{color:#d4e6e1}
+.hero{background:linear-gradient(135deg,#183b43,#247b70);color:white;padding:35px 22px;border-radius:18px;margin-top:18px}
+.hero h1{font-size:29px}
+.hero p{line-height:1.8}
+.search{width:100%;padding:15px;border:1px solid #dce5e3;border-radius:12px;font-size:16px;margin:20px 0}
+h2{font-size:22px}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+.categories button{border:1px solid #cbdad6;background:white;padding:10px 15px;border-radius:22px;cursor:pointer}
+.categories button.active{background:#176b5e;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{background:white;border:1px solid #e4ece9;border-radius:15px;padding:17px}
+.emoji{font-size:38px;background:#e9f5f1;border-radius:12px;text-align:center;padding:20px}
+.card h3{margin-bottom:8px}
+.card p{color:#667b78;line-height:1.6}
+.price{font-weight:bold;color:#16806a}
+.card button,.main-btn{background:#176b5e;color:white;border:0;border-radius:10px;padding:12px 16px;cursor:pointer;font-size:15px}
+.card button{width:100%}
+.info{background:white;border-radius:15px;padding:20px;margin-top:25px;line-height:1.9}
+footer{text-align:center;padding:25px;color:#738783}
+.pi{background:#f1b934;color:#26333a}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<div class="container">
+<div class="logo">MARSA <span>MARKET</span></div>
+<p>مرسى ماركت - سوقك للمنتجات والخدمات</p>
+</div>
+</header>
+
+<main class="container">
+<section class="hero">
+<h1>أهلاً بك في مرسى ماركت</h1>
+<p>اكتشف المنتجات والخدمات، وتسوق بسهولة من مكان واحد.</p>
+<button class="main-btn pi" onclick="piInfo()">🟡 قريباً: الدفع عبر Pi Network</button>
+</section>
+
+<input id="search" class="search" type="search" placeholder="ابحث عن منتج أو خدمة..." oninput="filterItems()">
+
+<h2>تصفح الأقسام</h2>
+<div class="categories">
+<button class="active" onclick="choose('all',this)">الكل</button>
+<button onclick="choose('products',this)">المنتجات</button>
+<button onclick="choose('services',this)">الخدمات</button>
+</div>
+
+<h2>اكتشف السوق</h2>
+<div class="grid" id="items">
+
+<article class="card" data-type="products">
+<div class="emoji">📱</div>
+<h3>الهواتف والإلكترونيات</h3>
+<p>اكتشف الأجهزة والإكسسوارات الإلكترونية.</p>
+<div class="price">منتجات متنوعة</div><br>
+<button onclick="contact()">استفسر الآن</button>
+</article>
+
+<article class="card" data-type="products">
+<div class="emoji">👕</div>
+<h3>الملابس والأزياء</h3>
+<p>ملابس وأزياء لجميع أفراد الأسرة.</p>
+<div class="price">منتجات متنوعة</div><br>
+<button onclick="contact()">استفسر الآن</button>
+</article>
+
+<article class="card" data-type="products">
+<div class="emoji">🏠</div>
+<h3>المنزل والأثاث</h3>
+<p>احتياجات المنزل والأثاث والديكور.</p>
+<div class="price">منتجات متنوعة</div><br>
+<button onclick="contact()">استفسر الآن</button>
+</article>
+
+<article class="card" data-type="services">
+<div class="emoji">💻</div>
+<h3>الخدمات التقنية</h3>
+<p>خدمات التصميم والبرمجة والدعم التقني.</p>
+<div class="price">خدمات متنوعة</div><br>
+<button onclick="contact()">استفسر الآن</button>
+</article>
+
+<article class="card" data-type="services">
+<div class="emoji">🚚</div>
+<h3>خدمات التوصيل</h3>
+<p>خدمات توصيل ونقل الطلبات.</p>
+<div class="price">خدمات متنوعة</div><br>
+<button onclick="contact()">استفسر الآن</button>
+</article>
+
+<article class="card" data-type="services">
+<div class="emoji">🔧</div>
+<h3>الصيانة والإصلاح</h3>
+<p>خدمات الصيانة والإصلاح المختلفة.</p>
+<div class="price">خدمات متنوعة</div><br>
+<button onclick="contact()">استفسر الآن</button>
+</article>
+
+</div>
+
+<section class="info">
+<h2>لماذا MARSA MARKET؟</h2>
+<p>🛍️ منتجات وخدمات في مكان واحد.</p>
+<p>🌍 نبدأ من مصر ونتطلع إلى العالم.</p>
+<p>🟡 الاستعداد للتكامل مع Pi Network.</p>
+<p>🤝 نعمل على توفير تجربة تسوق سهلة وآمنة.</p>
+</section>
+</main>
+
+<footer>
+MARSA MARKET © 2026
+<p>جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+let selected="all";
+
+function choose(type,btn){
+selected=type;
+document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+filterItems();
+}
+
+function filterItems(){
+const q=document.getElementById("search").value.trim().toLowerCase();
+document.querySelectorAll(".card").forEach(card=>{
+const matchType=selected==="all"||card.dataset.type===selected;
+const matchText=card.innerText.toLowerCase().includes(q);
+card.classList.toggle("hidden",!(matchType&&matchText));
+});
+}
+
+function contact(){
+alert("شكراً لاهتمامك بـ MARSA MARKET! سيتم تفعيل طلبات التواصل قريباً.");
+}
+
+function piInfo(){
+alert("سيتم تفعيل تسجيل الدخول والدفع عبر Pi Network بعد ربط التطبيق وإعداد بيئة الاختبار.");
+}
+</script>
+</body>
+</html>
+
