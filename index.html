@@ -8,152 +8,227 @@
 <title>MARSA MARKET | مرسى ماركت</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7f7;color:#18343a}
-header{background:#142d35;color:white;padding:22px 16px}
-.container{max-width:1000px;margin:auto;padding:16px}
-.logo{font-size:27px;font-weight:bold}
-.logo span{color:#46d3ae}
-header p{color:#d4e6e1}
-.hero{background:linear-gradient(135deg,#183b43,#247b70);color:white;padding:35px 22px;border-radius:18px;margin-top:18px}
-.hero h1{font-size:29px}
-.hero p{line-height:1.8}
-.search{width:100%;padding:15px;border:1px solid #dce5e3;border-radius:12px;font-size:16px;margin:20px 0}
-h2{font-size:22px}
-.categories{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
-.categories button{border:1px solid #cbdad6;background:white;padding:10px 15px;border-radius:22px;cursor:pointer}
-.categories button.active{background:#176b5e;color:white}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
-.card{background:white;border:1px solid #e4ece9;border-radius:15px;padding:17px}
-.emoji{font-size:38px;background:#e9f5f1;border-radius:12px;text-align:center;padding:20px}
-.card h3{margin-bottom:8px}
-.card p{color:#667b78;line-height:1.6}
-.price{font-weight:bold;color:#16806a}
-.card button,.main-btn{background:#176b5e;color:white;border:0;border-radius:10px;padding:12px 16px;cursor:pointer;font-size:15px}
-.card button{width:100%}
-.info{background:white;border-radius:15px;padding:20px;margin-top:25px;line-height:1.9}
-footer{text-align:center;padding:25px;color:#738783}
-.pi{background:#f1b934;color:#26333a}
-.hidden{display:none}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7f6;color:#24343a}
+header{background:#142d35;color:white;padding:16px}
+.container{max-width:1100px;margin:auto;padding:0 16px}
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#70d6a5}
+nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px}
+nav a{color:white;text-decoration:none;font-size:14px}
+.hero{background:linear-gradient(135deg,#142d35,#26775f);color:white;padding:45px 20px;text-align:center}
+.hero h1{font-size:32px;margin:0 0 12px}
+.hero p{line-height:1.8;color:#e0eee8}
+.search{width:100%;max-width:550px;padding:15px;border:0;border-radius:10px;font-size:16px;margin-top:15px}
+button{cursor:pointer;border:0;border-radius:9px;padding:12px 18px;font-size:15px}
+.primary{background:#159765;color:white}
+.secondary{background:white;color:#17674d;border:1px solid #dce8e1}
+section{padding:28px 0}
+h2{font-size:23px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.category{background:white;border-radius:12px;padding:20px 8px;text-align:center;cursor:pointer;border:1px solid #e7eeea}
+.category span{font-size:28px;display:block;margin-bottom:8px}
+.category.active{border:2px solid #159765;background:#effaf4}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:white;border:1px solid #e8eeea;border-radius:13px;overflow:hidden}
+.product-icon{height:130px;background:#eaf5ef;display:flex;align-items:center;justify-content:center;font-size:55px}
+.card-content{padding:14px}
+.card h3{margin:5px 0 10px;font-size:17px}
+.price{color:#13865b;font-weight:bold;font-size:18px}
+.muted{color:#77847e;font-size:13px}
+.actions{display:flex;gap:8px;margin-top:12px}
+.actions button{flex:1;padding:10px 5px}
+.empty{background:white;padding:25px;border-radius:12px;text-align:center;grid-column:1/-1}
+.about{background:#eaf3ee;border-radius:14px;padding:24px;line-height:1.9}
+footer{background:#142d35;color:white;text-align:center;padding:25px;line-height:2}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:center;justify-content:center;padding:15px}
+.modal-box{background:white;border-radius:15px;padding:22px;width:100%;max-width:440px;max-height:90vh;overflow:auto}
+.modal-box input,.modal-box select,.modal-box textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #dce4df;border-radius:8px;font-size:15px}
+.modal-box label{font-size:14px}
+.close{float:left;background:#eee}
+@media(max-width:650px){
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .products{grid-template-columns:repeat(2,1fr);gap:10px}
+ .hero h1{font-size:26px}
+ .product-icon{height:105px}
+ .card-content{padding:10px}
+ .card h3{font-size:15px}
+}
+@media(max-width:370px){.products{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+
 <header>
-<div class="container">
-<div class="logo">MARSA <span>MARKET</span></div>
-<p>مرسى ماركت - سوقك للمنتجات والخدمات</p>
-</div>
+ <div class="container">
+  <div class="logo">MARSA <span>MARKET</span> 🟢</div>
+  <nav>
+   <a href="#home">الرئيسية</a>
+   <a href="#categories">الأقسام</a>
+   <a href="#products">المنتجات</a>
+   <a href="#about">عن مرسى</a>
+  </nav>
+ </div>
 </header>
 
+<div class="hero" id="home">
+ <div class="container">
+  <h1>مرحباً بك في MARSA MARKET</h1>
+  <p>سوقك الإلكتروني لشراء وبيع المنتجات والخدمات<br>نبدأ من مصر ونتطلع إلى العالم عبر منظومة Pi</p>
+  <input class="search" id="search" placeholder="ابحث عن منتج أو خدمة..." oninput="renderProducts()">
+  <br><br>
+  <button class="primary" onclick="openModal()">+ أضف منتجك الآن</button>
+ </div>
+</div>
+
 <main class="container">
-<section class="hero">
-<h1>أهلاً بك في مرسى ماركت</h1>
-<p>اكتشف المنتجات والخدمات، وتسوق بسهولة من مكان واحد.</p>
-<button class="main-btn pi" onclick="piInfo()">🟡 قريباً: الدفع عبر Pi Network</button>
+
+<section id="categories">
+ <h2>تسوق حسب القسم</h2>
+ <div class="categories">
+  <div class="category active" onclick="setCategory('الكل',this)"><span>🛍️</span>الكل</div>
+  <div class="category" onclick="setCategory('إلكترونيات',this)"><span>📱</span>إلكترونيات</div>
+  <div class="category" onclick="setCategory('ملابس',this)"><span>👕</span>ملابس</div>
+  <div class="category" onclick="setCategory('منزل',this)"><span>🏠</span>المنزل</div>
+  <div class="category" onclick="setCategory('خدمات',this)"><span>🛠️</span>خدمات</div>
+  <div class="category" onclick="setCategory('أطعمة',this)"><span>🍎</span>أطعمة</div>
+  <div class="category" onclick="setCategory('سيارات',this)"><span>🚗</span>سيارات</div>
+  <div class="category" onclick="setCategory('أخرى',this)"><span>📦</span>أخرى</div>
+ </div>
 </section>
 
-<input id="search" class="search" type="search" placeholder="ابحث عن منتج أو خدمة..." oninput="filterItems()">
-
-<h2>تصفح الأقسام</h2>
-<div class="categories">
-<button class="active" onclick="choose('all',this)">الكل</button>
-<button onclick="choose('products',this)">المنتجات</button>
-<button onclick="choose('services',this)">الخدمات</button>
-</div>
-
-<h2>اكتشف السوق</h2>
-<div class="grid" id="items">
-
-<article class="card" data-type="products">
-<div class="emoji">📱</div>
-<h3>الهواتف والإلكترونيات</h3>
-<p>اكتشف الأجهزة والإكسسوارات الإلكترونية.</p>
-<div class="price">منتجات متنوعة</div><br>
-<button onclick="contact()">استفسر الآن</button>
-</article>
-
-<article class="card" data-type="products">
-<div class="emoji">👕</div>
-<h3>الملابس والأزياء</h3>
-<p>ملابس وأزياء لجميع أفراد الأسرة.</p>
-<div class="price">منتجات متنوعة</div><br>
-<button onclick="contact()">استفسر الآن</button>
-</article>
-
-<article class="card" data-type="products">
-<div class="emoji">🏠</div>
-<h3>المنزل والأثاث</h3>
-<p>احتياجات المنزل والأثاث والديكور.</p>
-<div class="price">منتجات متنوعة</div><br>
-<button onclick="contact()">استفسر الآن</button>
-</article>
-
-<article class="card" data-type="services">
-<div class="emoji">💻</div>
-<h3>الخدمات التقنية</h3>
-<p>خدمات التصميم والبرمجة والدعم التقني.</p>
-<div class="price">خدمات متنوعة</div><br>
-<button onclick="contact()">استفسر الآن</button>
-</article>
-
-<article class="card" data-type="services">
-<div class="emoji">🚚</div>
-<h3>خدمات التوصيل</h3>
-<p>خدمات توصيل ونقل الطلبات.</p>
-<div class="price">خدمات متنوعة</div><br>
-<button onclick="contact()">استفسر الآن</button>
-</article>
-
-<article class="card" data-type="services">
-<div class="emoji">🔧</div>
-<h3>الصيانة والإصلاح</h3>
-<p>خدمات الصيانة والإصلاح المختلفة.</p>
-<div class="price">خدمات متنوعة</div><br>
-<button onclick="contact()">استفسر الآن</button>
-</article>
-
-</div>
-
-<section class="info">
-<h2>لماذا MARSA MARKET؟</h2>
-<p>🛍️ منتجات وخدمات في مكان واحد.</p>
-<p>🌍 نبدأ من مصر ونتطلع إلى العالم.</p>
-<p>🟡 الاستعداد للتكامل مع Pi Network.</p>
-<p>🤝 نعمل على توفير تجربة تسوق سهلة وآمنة.</p>
+<section id="products">
+ <h2>أحدث المنتجات والخدمات</h2>
+ <p class="muted">اكتشف المنتجات المعروضة في مرسى ماركت</p>
+ <div class="products" id="productList"></div>
 </section>
+
+<section id="about">
+ <div class="about">
+  <h2>عن MARSA MARKET</h2>
+  <p>
+   MARSA MARKET منصة إلكترونية تهدف إلى جمع البائعين والمشترين
+   في مكان واحد، لعرض المنتجات والخدمات بسهولة.
+   نبدأ رحلتنا من مصر ونسعى للتوسع عالمياً داخل منظومة Pi Network.
+  </p>
+  <p><strong>رؤيتنا:</strong> بناء سوق إلكتروني يربط الأفراد والتجار بالخدمات والمنتجات.</p>
+ </div>
+</section>
+
 </main>
 
 <footer>
-MARSA MARKET © 2026
-<p>جميع الحقوق محفوظة</p>
+ <div class="logo">MARSA <span>MARKET</span></div>
+ سوق واحد.. فرص بلا حدود 🌍
+ <br>© 2026 MARSA MARKET - جميع الحقوق محفوظة
 </footer>
 
+<div class="modal" id="modal">
+ <div class="modal-box">
+  <button class="close" onclick="closeModal()">✕ إغلاق</button>
+  <h2>إضافة منتج أو خدمة</h2>
+  <form id="productForm">
+   <label>اسم المنتج أو الخدمة</label>
+   <input id="pname" required placeholder="مثال: هاتف محمول">
+   <label>السعر بالجنيه المصري</label>
+   <input id="price" type="number" min="0" required placeholder="مثال: 500">
+   <label>القسم</label>
+   <select id="category">
+    <option>إلكترونيات</option><option>ملابس</option>
+    <option>منزل</option><option>خدمات</option>
+    <option>أطعمة</option><option>سيارات</option><option>أخرى</option>
+   </select>
+   <label>وصف المنتج</label>
+   <textarea id="description" rows="3" placeholder="اكتب تفاصيل المنتج"></textarea>
+   <button class="primary" type="submit">إضافة المنتج</button>
+  </form>
+  <p class="muted">هذه نسخة تجريبية تحفظ المنتجات على هذا الجهاز فقط.</p>
+ </div>
+</div>
+
 <script>
-let selected="all";
+const initialProducts=[
+ {name:"هاتف ذكي",price:5000,category:"إلكترونيات",description:"هاتف ذكي للبيع",icon:"📱"},
+ {name:"ملابس عصرية",price:450,category:"ملابس",description:"ملابس بجودة جيدة",icon:"👕"},
+ {name:"خدمات تصميم",price:300,category:"خدمات",description:"خدمات تصميم احترافية",icon:"🎨"}
+];
 
-function choose(type,btn){
-selected=type;
-document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
-btn.classList.add("active");
-filterItems();
+let products=initialProducts;
+let activeCategory="الكل";
+
+try{
+ const saved=localStorage.getItem("marsa_products");
+ if(saved) products=JSON.parse(saved);
+}catch(e){}
+
+function renderProducts(){
+ const query=document.getElementById("search").value.trim().toLowerCase();
+ const filtered=products.filter(p=>
+  (activeCategory==="الكل"||p.category===activeCategory)&&
+  (p.name.toLowerCase().includes(query)||p.description.toLowerCase().includes(query))
+ );
+ const list=document.getElementById("productList");
+ if(!filtered.length){
+  list.innerHTML='<div class="empty">لا توجد منتجات مطابقة للبحث حالياً.</div>';
+  return;
+ }
+ list.innerHTML=filtered.map(p=>`
+  <div class="card">
+   <div class="product-icon">${p.icon||"📦"}</div>
+   <div class="card-content">
+    <span class="muted">${p.category}</span>
+    <h3>${escapeHTML(p.name)}</h3>
+    <p class="muted">${escapeHTML(p.description)}</p>
+    <div class="price">${Number(p.price).toLocaleString("ar-EG")} جنيه</div>
+    <div class="actions">
+     <button class="primary" onclick="contactSeller('${encodeURIComponent(p.name)}')">استفسار</button>
+    </div>
+   </div>
+  </div>`).join("");
 }
 
-function filterItems(){
-const q=document.getElementById("search").value.trim().toLowerCase();
-document.querySelectorAll(".card").forEach(card=>{
-const matchType=selected==="all"||card.dataset.type===selected;
-const matchText=card.innerText.toLowerCase().includes(q);
-card.classList.toggle("hidden",!(matchType&&matchText));
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function setCategory(category,element){
+ activeCategory=category;
+ document.querySelectorAll(".category").forEach(c=>c.classList.remove("active"));
+ element.classList.add("active");
+ renderProducts();
+}
+
+function openModal(){document.getElementById("modal").style.display="flex"}
+function closeModal(){document.getElementById("modal").style.display="none"}
+
+document.getElementById("productForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const p={
+  name:document.getElementById("pname").value.trim(),
+  price:Number(document.getElementById("price").value),
+  category:document.getElementById("category").value,
+  description:document.getElementById("description").value.trim(),
+  icon:"📦"
+ };
+ if(!p.name||p.price<0)return;
+ products.unshift(p);
+ try{localStorage.setItem("marsa_products",JSON.stringify(products));}
+ catch(e){alert("تعذر حفظ المنتج على هذا الجهاز.");}
+ this.reset();
+ activeCategory="الكل";
+ document.querySelectorAll(".category").forEach(c=>c.classList.remove("active"));
+ document.querySelector(".category").classList.add("active");
+ renderProducts();
+ closeModal();
+ alert("تمت إضافة المنتج إلى العرض التجريبي!");
 });
+
+function contactSeller(name){
+ alert("للاستفسار عن: "+decodeURIComponent(name)+"، سيتم إضافة نظام التواصل مع البائع في المرحلة القادمة.");
 }
 
-function contact(){
-alert("شكراً لاهتمامك بـ MARSA MARKET! سيتم تفعيل طلبات التواصل قريباً.");
-}
-
-function piInfo(){
-alert("سيتم تفعيل تسجيل الدخول والدفع عبر Pi Network بعد ربط التطبيق وإعداد بيئة الاختبار.");
-}
+renderProducts();
 </script>
 </body>
 </html>
-
